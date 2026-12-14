@@ -1,4 +1,3 @@
-import { Binary } from 'mongodb';
 import mongoose from 'mongoose';
 import { convertBytesToUuidString, convertUuidStringToBinary, generateRandomUuid } from '../uuid';
 
@@ -12,19 +11,19 @@ export interface IBookmarks {
 }
 
 // Interface for bookmarks mongoose model
-export interface IBookmarksModel extends IBookmarks, mongoose.Document {
-  _id: any;
-}
+export type IBookmarksModel = mongoose.HydratedDocument<IBookmarks>;
 
 // Create bookmarks schema to store bookmarks sync data
 // Store IDs as binary uuid v4 and disable default id properties
 // No concurrent updates so disable version keys
+const { Binary } = mongoose.mongo;
+
 const bookmarksSchema = new mongoose.Schema(
   {
     _id: {
       type: mongoose.Schema.Types.Buffer,
       get: convertBytesToUuidString,
-      set: (idValue: string | Binary) => {
+      set: (idValue: string | InstanceType<typeof Binary>) => {
         if (idValue instanceof Binary) {
           return idValue;
         }
@@ -51,4 +50,4 @@ const bookmarksSchema = new mongoose.Schema(
   }
 );
 
-export const BookmarksModel = mongoose.model<IBookmarksModel>('Bookmark', bookmarksSchema, 'bookmarks');
+export const BookmarksModel = mongoose.model<IBookmarks>('Bookmark', bookmarksSchema, 'bookmarks');

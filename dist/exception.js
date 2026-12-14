@@ -1,5 +1,4 @@
 "use strict";
-/* eslint-disable max-classes-per-file */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ServiceNotAvailableException = exports.UnspecifiedException = exports.OriginNotPermittedException = exports.RequestThrottledException = exports.SyncDataLimitExceededException = exports.UnsupportedVersionException = exports.SyncConflictException = exports.NotImplementedException = exports.NewSyncsLimitExceededException = exports.NewSyncsForbiddenException = exports.RequiredDataNotFoundException = exports.SyncNotFoundException = exports.InvalidSyncIdException = exports.InvalidArgumentException = exports.ApiException = void 0;
 // Base class for custom api exceptions

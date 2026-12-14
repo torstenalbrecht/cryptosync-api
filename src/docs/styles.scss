@@ -1,11 +1,12 @@
-@import 'mixins';
-@import 'variables';
+@use 'mixins' as *;
+@use 'variables' as *;
 
 @include keyframes(spin) {
   100% {
     @include rotate(360);
   }
 }
+
 @include keyframes(slidein) {
   0% {
     transform: translateX(100%);
@@ -318,7 +319,7 @@ section {
   .panel {
     background-color: $colour-section2-bg;
     border-radius: 2rem;
-    box-shadow: 0.6875rem 1.3125rem 4.125rem rgba(0, 0, 0, 0.25);
+    box-shadow: 0.6875rem 1.3125rem 4.125rem rgb(0 0 0 / 25%);
     color: $colour-section2-text;
     padding: 2rem;
 
@@ -357,7 +358,7 @@ section {
       #servermessage {
         font-style: italic;
         margin-top: 0.25rem;
-        quotes: '\201c''\201d';
+        quotes: '\201c' '\201d';
         text-align: center;
 
         & > p {
@@ -380,7 +381,7 @@ section {
           display: none;
         }
 
-        @media (max-width: 768px) {
+        @media (width <= 768px) {
           display: block;
           margin-bottom: 1rem;
         }

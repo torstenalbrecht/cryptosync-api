@@ -40,10 +40,10 @@ describe('DocsRouter', () => {
     };
     const router = new DocsRouter(app);
     expect(router).not.toBeNull();
-    expect(initRoutesSpy).toBeCalled();
-    expect(useMock).toBeCalled();
+    expect(initRoutesSpy).toHaveBeenCalled();
+    expect(useMock).toHaveBeenCalled();
     expect(routePath).toStrictEqual(relativePathTest);
-    expect(staticMock).toBeCalled();
+    expect(staticMock).toHaveBeenCalled();
     expect(relativePath).toStrictEqual(relativePathToDocs);
     expect(handler).toStrictEqual(relativePathToDocs);
   });

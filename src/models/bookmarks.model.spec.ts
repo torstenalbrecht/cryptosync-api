@@ -28,7 +28,7 @@ describe('BookmarksModel', () => {
     const bookmarksModel = new BookmarksModel(newBookmarks);
     const convertUuidStringToBinaryMock = jest.spyOn(Uuid, 'convertUuidStringToBinary').mockImplementation();
     bookmarksModel._id = '2b7b65fb-62bc-4162-8ec5-0008183c69b0';
-    expect(convertUuidStringToBinaryMock).toBeCalled();
+    expect(convertUuidStringToBinaryMock).toHaveBeenCalled();
   });
 
   it('bookmarksSchema: should default lastAccessed value to now', () => {

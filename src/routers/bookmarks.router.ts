@@ -101,7 +101,7 @@ export class BookmarksRouter extends ApiRouter<BookmarksService> implements IApi
   // Retrieves the sync ID from the request query string parameters
   getSyncId(req: Request): string {
     // Check id is valid
-    const id = req.params.id;
+    const id = req.params.id as string;
     convertUuidStringToBinary(id);
     return id;
   }

@@ -1,12 +1,11 @@
 import bunyan from 'bunyan';
 import cors from 'cors';
 import express from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import fs from 'fs';
 import helmet from 'helmet';
 import http from 'http';
 import https from 'https';
-import mkdirp from 'mkdirp';
 import noCache from 'nocache';
 import { LogLevel } from './common/enums';
 import * as Config from './config';
@@ -65,7 +64,6 @@ export const createLogger = (logStreams: bunyan.Stream[]): void => {
       streams: logStreams,
     });
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.error(`Failed to initialise logger.`);
     throw err;
   }
@@ -127,7 +125,7 @@ export const initApplication = (app: express.Express): void => {
       // Ensure log directory exists
       const logDirectory = Config.get().log.file.path.substring(0, Config.get().log.file.path.lastIndexOf('/'));
       if (!fs.existsSync(logDirectory)) {
-        mkdirp.sync(logDirectory);
+        fs.mkdirSync(logDirectory, { recursive: true });
       }
 
       // Add file log stream
@@ -139,7 +137,6 @@ export const initApplication = (app: express.Express): void => {
         type: 'rotating-file',
       });
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error(`Failed to initialise log file.`);
       throw err;
     }
@@ -172,6 +169,14 @@ export const initApplication = (app: express.Express): void => {
     })
   );
 
+  // Express 5 leaves req.body undefined when no body is sent; restore Express 4 behaviour
+  app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (req.body === undefined) {
+      req.body = {};
+    }
+    next();
+  });
+
   // Enable support for CORS
   const corsOptions: cors.CorsOptions =
     Config.get().allowedOrigins.length > 0
@@ -195,7 +200,9 @@ export const initApplication = (app: express.Express): void => {
         handler: (req, res, next) => {
           next(new RequestThrottledException());
         },
-        max: Config.get().throttle.maxRequests,
+        legacyHeaders: false,
+        limit: Config.get().throttle.maxRequests,
+        standardHeaders: 'draft-8',
         windowMs: Config.get().throttle.timeWindow,
       })
     );

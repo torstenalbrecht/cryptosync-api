@@ -1,7 +1,11 @@
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
 }) : (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     o[k2] = m[k];
@@ -11,13 +15,23 @@ var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (
 }) : function(o, v) {
     o["default"] = v;
 });
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
@@ -26,12 +40,11 @@ exports.stopService = exports.startService = exports.logMessage = exports.initRo
 const bunyan_1 = __importDefault(require("bunyan"));
 const cors_1 = __importDefault(require("cors"));
 const express_1 = __importDefault(require("express"));
-const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
+const express_rate_limit_1 = require("express-rate-limit");
 const fs_1 = __importDefault(require("fs"));
 const helmet_1 = __importDefault(require("helmet"));
 const http_1 = __importDefault(require("http"));
 const https_1 = __importDefault(require("https"));
-const mkdirp_1 = __importDefault(require("mkdirp"));
 const nocache_1 = __importDefault(require("nocache"));
 const enums_1 = require("./common/enums");
 const Config = __importStar(require("./config"));
@@ -47,7 +60,7 @@ const newSyncLogs_service_1 = require("./services/newSyncLogs.service");
 let logger;
 // Cleans up server connections when stopping the service
 const cleanupServer = async (server) => {
-    exports.logMessage(enums_1.LogLevel.Info, `Service shutting down`);
+    (0, exports.logMessage)(enums_1.LogLevel.Info, `Service shutting down`);
     await DB.disconnect();
     server.removeAllListeners();
     process.removeAllListeners();
@@ -55,16 +68,16 @@ const cleanupServer = async (server) => {
 exports.cleanupServer = cleanupServer;
 // Creates a new express application, configures routes and connects to the database
 const createApplication = async () => {
-    const app = express_1.default();
+    const app = (0, express_1.default)();
     try {
-        exports.initApplication(app);
-        exports.initRoutes(app);
+        (0, exports.initApplication)(app);
+        (0, exports.initRoutes)(app);
         app.use(exports.handleError);
         // Establish database connection
         await DB.connect(exports.logMessage);
     }
     catch (err) {
-        exports.logMessage(enums_1.LogLevel.Error, `Couldn't create application`, null, err);
+        (0, exports.logMessage)(enums_1.LogLevel.Error, `Couldn't create application`, null, err);
         return process.exit(1);
     }
     return app;
@@ -80,7 +93,6 @@ const createLogger = (logStreams) => {
         });
     }
     catch (err) {
-        // eslint-disable-next-line no-console
         console.error(`Failed to initialise logger.`);
         throw err;
     }
@@ -133,7 +145,7 @@ const initApplication = (app) => {
             // Ensure log directory exists
             const logDirectory = Config.get().log.file.path.substring(0, Config.get().log.file.path.lastIndexOf('/'));
             if (!fs_1.default.existsSync(logDirectory)) {
-                mkdirp_1.default.sync(logDirectory);
+                fs_1.default.mkdirSync(logDirectory, { recursive: true });
             }
             // Add file log stream
             logStreams.push({
@@ -145,18 +157,17 @@ const initApplication = (app) => {
             });
         }
         catch (err) {
-            // eslint-disable-next-line no-console
             console.error(`Failed to initialise log file.`);
             throw err;
         }
     }
     if (logStreams.length > 0) {
         // Initialise bunyan logger
-        exports.createLogger(logStreams);
+        (0, exports.createLogger)(logStreams);
     }
     // Create helmet config for security hardening
-    app.use(helmet_1.default());
-    app.use(nocache_1.default());
+    app.use((0, helmet_1.default)());
+    app.use((0, nocache_1.default)());
     // Add default version to request if not supplied
     app.use((req, res, next) => {
         req.version = req.headers['accept-version'] || Config.get().version;
@@ -170,6 +181,13 @@ const initApplication = (app) => {
     app.use(express_1.default.json({
         limit: Config.get().maxSyncSize || 512000,
     }));
+    // Express 5 leaves req.body undefined when no body is sent; restore Express 4 behaviour
+    app.use((req, res, next) => {
+        if (req.body === undefined) {
+            req.body = {};
+        }
+        next();
+    });
     // Enable support for CORS
     const corsOptions = Config.get().allowedOrigins.length > 0
         ? {
@@ -184,14 +202,16 @@ const initApplication = (app) => {
             },
         }
         : undefined;
-    app.use(cors_1.default(corsOptions));
+    app.use((0, cors_1.default)(corsOptions));
     // Add thottling if enabled
     if (Config.get().throttle.maxRequests > 0) {
-        app.use(express_rate_limit_1.default({
+        app.use((0, express_rate_limit_1.rateLimit)({
             handler: (req, res, next) => {
                 next(new exception_1.RequestThrottledException());
             },
-            max: Config.get().throttle.maxRequests,
+            legacyHeaders: false,
+            limit: Config.get().throttle.maxRequests,
+            standardHeaders: 'draft-8',
             windowMs: Config.get().throttle.timeWindow,
         }));
     }
@@ -236,7 +256,7 @@ exports.logMessage = logMessage;
 const startService = async (app) => {
     // Check if location is valid before starting
     if (!Location.validateLocationCode(Config.get().location)) {
-        exports.logMessage(enums_1.LogLevel.Error, `Location is not a valid country code, exiting`);
+        (0, exports.logMessage)(enums_1.LogLevel.Error, `Location is not a valid country code, exiting`);
         return process.exit(1);
     }
     // Create https server if enabled in config, otherwise create http server
@@ -244,7 +264,7 @@ const startService = async (app) => {
     const serverListening = () => {
         const protocol = Config.get().server.https.enabled ? 'https' : 'http';
         const url = `${protocol}://${Config.get().server.host}:${Config.get().server.port}${Config.get().server.relativePath}`;
-        exports.logMessage(enums_1.LogLevel.Info, `Service started at ${url}`);
+        (0, exports.logMessage)(enums_1.LogLevel.Info, `Service started at ${url}`);
     };
     if (Config.get().server.https.enabled) {
         const options = {
@@ -258,25 +278,25 @@ const startService = async (app) => {
     }
     // Catches ctrl+c event
     process.on('SIGINT', () => {
-        exports.logMessage(enums_1.LogLevel.Info, `Process terminated by SIGINT`, null, null);
+        (0, exports.logMessage)(enums_1.LogLevel.Info, `Process terminated by SIGINT`, null, null);
         server.close(async () => {
-            await exports.cleanupServer(server);
+            await (0, exports.cleanupServer)(server);
             return process.exit(0);
         });
     });
     // Catches kill pid event
     process.on('SIGUSR1', () => {
-        exports.logMessage(enums_1.LogLevel.Info, `Process terminated by SIGUSR1`, null, null);
+        (0, exports.logMessage)(enums_1.LogLevel.Info, `Process terminated by SIGUSR1`, null, null);
         server.close(async () => {
-            await exports.cleanupServer(server);
+            await (0, exports.cleanupServer)(server);
             return process.exit(0);
         });
     });
     // Catches kill pid event
     process.on('SIGUSR2', () => {
-        exports.logMessage(enums_1.LogLevel.Info, `Process terminated by SIGUSR2`, null, null);
+        (0, exports.logMessage)(enums_1.LogLevel.Info, `Process terminated by SIGUSR2`, null, null);
         server.close(async () => {
-            await exports.cleanupServer(server);
+            await (0, exports.cleanupServer)(server);
             return process.exit(0);
         });
     });
@@ -287,7 +307,7 @@ exports.startService = startService;
 const stopService = (server) => {
     return new Promise((resolve) => {
         server.close(async () => {
-            await exports.cleanupServer(server);
+            await (0, exports.cleanupServer)(server);
             resolve();
         });
     });

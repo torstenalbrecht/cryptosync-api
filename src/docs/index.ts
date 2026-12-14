@@ -1,7 +1,8 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
-import 'typeface-roboto-condensed';
+import '@fontsource/roboto-condensed/400.css';
+import '@fontsource/roboto-condensed/700.css';
 import DOMPurify from 'dompurify';
-import marked from 'marked';
+import { marked } from 'marked';
 import SmoothScroll from 'smooth-scroll';
 import { getCountryNameFromLocationCode, setCountryNames } from '../location';
 import { IGetInfoResponse } from '../services/info.service';
@@ -54,7 +55,7 @@ class DocsPage {
 
         // If the server has configured a message, display it
         if (apiInfo.message) {
-          serverMessageEl.innerHTML = DOMPurify.sanitize(marked(apiInfo.message), {});
+          serverMessageEl.innerHTML = DOMPurify.sanitize(marked.parse(apiInfo.message, { async: false }), {});
         }
       }
 
@@ -76,7 +77,7 @@ class DocsPage {
     } catch (err) {
       currentStatusEl.textContent = 'Offline';
       currentStatusEl.className = 'text-danger';
-      // eslint-disable-next-line no-console
+
       console.error(err);
     }
   }

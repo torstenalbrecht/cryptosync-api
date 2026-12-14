@@ -30,8 +30,8 @@ describe('InfoRouter', () => {
     };
     jest.spyOn(InfoRouter.prototype, 'createRoute').mockImplementation();
     const infoRouter = new InfoRouter(app);
-    expect(initRoutesSpy).toBeCalled();
-    expect(useMock).toBeCalledWith(`${relativePathTest}info`, expect.any(Function));
+    expect(initRoutesSpy).toHaveBeenCalled();
+    expect(useMock).toHaveBeenCalledWith(`${relativePathTest}info`, expect.any(Function));
   });
 
   it('initRoutes: should create root info route', async () => {
@@ -41,8 +41,8 @@ describe('InfoRouter', () => {
     };
     const createRouteMock = jest.spyOn(InfoRouter.prototype, 'createRoute').mockImplementation();
     const infoRouter = new InfoRouter(app);
-    expect(initRoutesSpy).toBeCalled();
-    expect(createRouteMock).toBeCalledWith(Verb.get, '/', { '^1.0.0': expect.any(Function) });
+    expect(initRoutesSpy).toHaveBeenCalled();
+    expect(createRouteMock).toHaveBeenCalledWith(Verb.get, '/', { '^1.0.0': expect.any(Function) });
   });
 
   it('getInfo: should call service getInfo function and return the result in the response', async () => {
@@ -62,8 +62,8 @@ describe('InfoRouter', () => {
     };
     const next = jest.fn();
     await router.getInfo(req as Request, res as Response, next);
-    expect(getInfoMock).toBeCalledWith(req);
-    expect(sendMock).toBeCalledWith(getInfoMockResult);
+    expect(getInfoMock).toHaveBeenCalledWith(req);
+    expect(sendMock).toHaveBeenCalledWith(getInfoMockResult);
   });
 
   it('getInfo: should call next with error when error encountered', async () => {
@@ -83,6 +83,6 @@ describe('InfoRouter', () => {
     };
     const next = jest.fn();
     await router.getInfo(req as Request, res as Response, next);
-    expect(next).toBeCalledWith(errorTest);
+    expect(next).toHaveBeenCalledWith(errorTest);
   });
 });

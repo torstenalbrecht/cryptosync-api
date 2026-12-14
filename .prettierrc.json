@@ -8,7 +8,7 @@
     ],
     "options": {
       "htmlWhitespaceSensitivity": "ignore",
-      "jsxBracketSameLine": true
+      "bracketSameLine": true
     }
   }],
   "printWidth": 120,

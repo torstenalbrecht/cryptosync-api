@@ -6,11 +6,11 @@ const getCountryNameFromLocationCode = (locationCode) => {
     if (!locationCode) {
         return null;
     }
-    return country_list_1.getName(locationCode);
+    return (0, country_list_1.getName)(locationCode);
 };
 exports.getCountryNameFromLocationCode = getCountryNameFromLocationCode;
 const setCountryNames = () => {
-    country_list_1.overwrite([
+    (0, country_list_1.overwrite)([
         {
             code: 'GB',
             name: 'United Kingdom',
@@ -22,7 +22,7 @@ const validateLocationCode = (locationCode) => {
     if (!locationCode) {
         return true;
     }
-    const countryName = country_list_1.getName(locationCode);
+    const countryName = (0, country_list_1.getName)(locationCode);
     if (!countryName) {
         return false;
     }

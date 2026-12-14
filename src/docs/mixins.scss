@@ -27,26 +27,25 @@
   @keyframes #{$animation-name} {
     @content;
   }
+
   @keyframes #{$animation-name} {
     @content;
   }
+
   @keyframes #{$animation-name} {
     @content;
   }
+
   @keyframes #{$animation-name} {
     @content;
   }
+
   @keyframes #{$animation-name} {
     @content;
   }
 }
 
 @mixin placeholder {
-  &:placeholder {
-    opacity: 1;
-    @content;
-  }
-
   &::placeholder {
     @content;
   }
@@ -54,10 +53,10 @@
 
 @mixin pre-wrap {
   white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
+  white-space: pre-wrap;
   white-space: -pre-pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 @mixin rotate($deg) {
@@ -69,7 +68,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  word-wrap: normal;
+  overflow-wrap: normal;
 }
 
 @mixin transform($transforms) {

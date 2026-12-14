@@ -1,5 +1,10 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["*.js", "src", "test"],
-  "exclude": [],
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node", "jest"]
+  },
+  "include": ["src", "test"],
+  "exclude": []
 }

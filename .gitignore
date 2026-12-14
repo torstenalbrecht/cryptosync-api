@@ -1,6 +1,6 @@
-.dockerignore
 *.log
+.env
 config/settings.json
 coverage/
-dockerfile
+dist/
 node_modules/

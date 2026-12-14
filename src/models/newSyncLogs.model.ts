@@ -1,6 +1,6 @@
 import moment from 'moment';
 import mongoose from 'mongoose';
-import * as uuid from 'uuid';
+import { randomUUID } from 'node:crypto';
 
 // Interface for new sync log model
 export interface INewSyncLog {
@@ -9,13 +9,13 @@ export interface INewSyncLog {
   syncCreated?: Date;
 }
 
-export interface INewSyncLogsModel extends INewSyncLog, mongoose.Document {}
+export type INewSyncLogsModel = mongoose.HydratedDocument<INewSyncLog>;
 
 // Create new sync logs schema to store ip address and created date
 // No concurrent updates so disable version keys
 const newSyncLogsSchema = new mongoose.Schema(
   {
-    _id: { type: String, default: uuid.v4 },
+    _id: { type: String, default: () => randomUUID() },
     expiresAt: {
       default: () => moment().add(1, 'days').startOf('day').toDate(),
       type: Date,
@@ -31,4 +31,4 @@ const newSyncLogsSchema = new mongoose.Schema(
   }
 );
 
-export const NewSyncLogsModel = mongoose.model<INewSyncLogsModel>('NewSyncLog', newSyncLogsSchema, 'newsynclogs');
+export const NewSyncLogsModel = mongoose.model<INewSyncLog>('NewSyncLog', newSyncLogsSchema, 'newsynclogs');

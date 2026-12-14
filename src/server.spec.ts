@@ -5,7 +5,6 @@ import express from 'express';
 import fs from 'fs';
 import http from 'http';
 import https from 'https';
-import mkdirp from 'mkdirp';
 import { LogLevel } from './common/enums';
 import * as Config from './config';
 import * as DB from './db';
@@ -79,7 +78,7 @@ describe('Server', () => {
     const errorMock = jest.spyOn(console, 'error').mockImplementation();
     expect(() => {
       Server.createLogger([]);
-    }).toThrowError();
+    }).toThrow();
     expect(errorMock).toHaveBeenCalled();
   });
 
@@ -111,7 +110,7 @@ describe('Server', () => {
       use: jest.fn(),
     };
     Server.initApplication(app);
-    expect(createLoggerMock).toBeCalledWith([
+    expect(createLoggerMock).toHaveBeenCalledWith([
       {
         level: logLevelTest,
         stream: process.stdout,
@@ -154,7 +153,7 @@ describe('Server', () => {
       use: jest.fn(),
     };
     Server.initApplication(app);
-    expect(createLoggerMock).toBeCalledWith([
+    expect(createLoggerMock).toHaveBeenCalledWith([
       {
         count: logRotatedFilesToKeepTest,
         level: logLevelTest,
@@ -194,7 +193,7 @@ describe('Server', () => {
     };
     jest.spyOn(Config, 'get').mockReturnValue(configSettingsTest);
     jest.spyOn(fs, 'existsSync').mockReturnValue(false);
-    const syncMock = jest.spyOn(mkdirp, 'sync').mockImplementation();
+    const syncMock = jest.spyOn(fs, 'mkdirSync').mockImplementation();
     jest.spyOn(Server, 'createLogger').mockImplementation();
     const app: any = {
       enable: jest.fn(),
@@ -202,7 +201,7 @@ describe('Server', () => {
       use: jest.fn(),
     };
     Server.initApplication(app);
-    expect(syncMock).toBeCalledWith(logPathDirTest);
+    expect(syncMock).toHaveBeenCalledWith(logPathDirTest, { recursive: true });
   });
 
   it('initApplication: should throw an error if file path not specified and file log enabled in config settings', () => {
@@ -238,7 +237,7 @@ describe('Server', () => {
     };
     expect(() => {
       Server.initApplication(app);
-    }).toThrowError();
+    }).toThrow();
   });
 
   it('initApplication: should limit size of json encoded request bodies by default to 512000', () => {
@@ -431,7 +430,7 @@ describe('Server', () => {
     expect(corsConfig).toStrictEqual({
       origin: expect.any(Function),
     });
-    expect(originCallbackMock).toBeCalledWith(null, true);
+    expect(originCallbackMock).toHaveBeenCalledWith(null, true);
   });
 
   it('initApplication: should add noCache to application', () => {

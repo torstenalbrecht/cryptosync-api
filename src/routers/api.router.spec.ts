@@ -27,7 +27,7 @@ describe('ApiRouter', () => {
     const initRoutesMock = jest.spyOn(ApiRouter.prototype, 'initRoutes').mockImplementation();
     const router = new ApiRouter(null);
     expect(router).not.toBeNull();
-    expect(initRoutesMock).toBeCalled();
+    expect(initRoutesMock).toHaveBeenCalled();
   });
 
   it('ApiRouter: initRoutes should throw NotImplementedException', async () => {

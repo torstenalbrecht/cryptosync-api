@@ -1,0 +1,34 @@
+# Self-hosting: API + MongoDB. Configure via config/settings.docker.json,
+# DB credentials via .env (XBROWSERSYNC_DB_USER / XBROWSERSYNC_DB_PWD).
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      XBROWSERSYNC_DB_USER: ${XBROWSERSYNC_DB_USER:?set in .env}
+      XBROWSERSYNC_DB_PWD: ${XBROWSERSYNC_DB_PWD:?set in .env}
+    volumes:
+      - ./config/settings.docker.json:/app/config/settings.json:ro
+    ports:
+      - '127.0.0.1:8080:8080'
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${XBROWSERSYNC_DB_USER:?set in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${XBROWSERSYNC_DB_PWD:?set in .env}
+      MONGO_INITDB_DATABASE: xbrowsersync
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongo-data:

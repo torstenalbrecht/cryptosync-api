@@ -1,15 +1,18 @@
-import { Binary } from 'mongodb';
 import mongoose from 'mongoose';
-import * as uuid from 'uuid';
-import uuidParse from 'uuid-parse';
+import { randomUUID } from 'node:crypto';
 import { InvalidArgumentException, InvalidSyncIdException } from './exception';
 
-export const convertBytesToUuidString = (bytes: Buffer): string => {
+const { Binary } = mongoose.mongo;
+type Binary = InstanceType<typeof Binary>;
+
+const UUID_HEX_REGEX = /^[0-9a-f]{32}$/i;
+
+export const convertBytesToUuidString = (bytes: Buffer | Uint8Array): string => {
   if (!bytes) {
     return null;
   }
 
-  if (!Buffer.isBuffer(bytes)) {
+  if (!Buffer.isBuffer(bytes) && !(bytes instanceof Uint8Array)) {
     throw new InvalidArgumentException();
   }
 
@@ -17,7 +20,7 @@ export const convertBytesToUuidString = (bytes: Buffer): string => {
     throw new InvalidArgumentException('Byte array not of the expected size');
   }
 
-  return uuidParse.unparse(bytes).replace(/-/g, '');
+  return Buffer.from(bytes).toString('hex');
 };
 
 export const convertUuidStringToBinary = (uuidString: string): Binary => {
@@ -29,21 +32,14 @@ export const convertUuidStringToBinary = (uuidString: string): Binary => {
     throw new InvalidArgumentException();
   }
 
-  let binary: Binary;
-  try {
-    const buffer = uuidParse.parse(uuidString);
-    binary = new mongoose.Types.Buffer(buffer).toObject(0x04);
-    if (convertBytesToUuidString(binary.buffer) !== uuidString.replace(/-/g, '')) {
-      throw new Error();
-    }
-  } catch (err) {
+  const hex = uuidString.replace(/-/g, '');
+  if (!UUID_HEX_REGEX.test(hex)) {
     throw new InvalidSyncIdException('Argument is not a valid UUID string');
   }
 
-  return binary;
+  return new Binary(Buffer.from(hex, 'hex'), Binary.SUBTYPE_UUID);
 };
 
 export const generateRandomUuid = (): Binary => {
-  const buffer = uuid.v4(null, Buffer.alloc(16));
-  return new mongoose.Types.Buffer(buffer).toObject(0x04);
+  return convertUuidStringToBinary(randomUUID());
 };

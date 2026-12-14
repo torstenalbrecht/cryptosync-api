@@ -1,7 +1,11 @@
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
 }) : (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     o[k2] = m[k];
@@ -11,13 +15,23 @@ var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (
 }) : function(o, v) {
     o["default"] = v;
 });
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BookmarksService = void 0;
 const enums_1 = require("../common/enums");
@@ -31,7 +45,7 @@ class BookmarksService extends api_service_1.ApiService {
     // Creates a new bookmarks sync with the supplied bookmarks data
     async createBookmarks_v1(bookmarksData, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         // Check service is accepting new syncs
         const isAcceptingNewSyncs = await this.isAcceptingNewSyncs();
         if (!isAcceptingNewSyncs) {
@@ -72,7 +86,7 @@ class BookmarksService extends api_service_1.ApiService {
     // Creates an empty sync with the supplied version info
     async createBookmarks_v2(syncVersion, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         // Check service is accepting new syncs
         const isAcceptingNewSyncs = await this.isAcceptingNewSyncs();
         if (!isAcceptingNewSyncs) {
@@ -114,10 +128,10 @@ class BookmarksService extends api_service_1.ApiService {
     // Retrieves an existing bookmarks sync using the supplied sync ID
     async getBookmarks(id, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         try {
             // Query the db for the existing bookmarks data and update the last accessed date
-            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { new: true }).exec();
+            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { returnDocument: 'after' }).exec();
             if (!updatedBookmarks) {
                 throw new exception_1.SyncNotFoundException();
             }
@@ -139,10 +153,10 @@ class BookmarksService extends api_service_1.ApiService {
     // Returns the last updated date for the supplied sync ID
     async getLastUpdated(id, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         try {
             // Query the db for the existing bookmarks data and update the last accessed date
-            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { new: true }).exec();
+            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { returnDocument: 'after' }).exec();
             if (!updatedBookmarks) {
                 throw new exception_1.SyncNotFoundException();
             }
@@ -162,10 +176,10 @@ class BookmarksService extends api_service_1.ApiService {
     // Returns the sync version for the supplied sync ID
     async getVersion(id, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         try {
             // Query the db for the existing bookmarks data and update the last accessed date
-            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { new: true }).exec();
+            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, { lastAccessed: new Date() }, { returnDocument: 'after' }).exec();
             if (!updatedBookmarks) {
                 throw new exception_1.SyncNotFoundException();
             }
@@ -199,7 +213,7 @@ class BookmarksService extends api_service_1.ApiService {
     // Updates an existing bookmarks sync corresponding to the supplied sync ID with the supplied bookmarks data
     async updateBookmarks_v1(id, bookmarksData, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         try {
             // Update the bookmarks data corresponding to the sync id in the db
             const now = new Date();
@@ -207,7 +221,7 @@ class BookmarksService extends api_service_1.ApiService {
                 bookmarks: bookmarksData,
                 lastAccessed: now,
                 lastUpdated: now,
-            }, { new: true }).exec();
+            }, { returnDocument: 'after' }).exec();
             // Return the last updated date if bookmarks data found and updated
             const response = {};
             if (updatedBookmarks) {
@@ -223,7 +237,7 @@ class BookmarksService extends api_service_1.ApiService {
     // Updates an existing bookmarks sync corresponding to the supplied sync ID with the supplied bookmarks and version data
     async updateBookmarks_v2(id, bookmarksData, lastUpdated, syncVersion, req) {
         // Before proceeding, check service is available
-        utils_1.checkServiceAvailability();
+        (0, utils_1.checkServiceAvailability)();
         // Create update payload
         const now = new Date();
         const updatePayload = {
@@ -245,7 +259,9 @@ class BookmarksService extends api_service_1.ApiService {
                 throw new exception_1.SyncConflictException();
             }
             // Update the bookmarks data corresponding to the sync id in the db
-            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, updatePayload, { new: true }).exec();
+            const updatedBookmarks = await bookmarks_model_1.BookmarksModel.findOneAndUpdate({ _id: id }, updatePayload, {
+                returnDocument: 'after',
+            }).exec();
             // Return the last updated date if bookmarks data found and updated
             const response = {
                 lastUpdated: updatedBookmarks.lastUpdated,
@@ -261,7 +277,7 @@ class BookmarksService extends api_service_1.ApiService {
     }
     // Returns the total number of existing bookmarks syncs
     async getBookmarksCount() {
-        let bookmarksCount = -1;
+        let bookmarksCount;
         try {
             bookmarksCount = await bookmarks_model_1.BookmarksModel.estimatedDocumentCount().exec();
         }

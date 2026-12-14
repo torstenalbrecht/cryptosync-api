@@ -164,7 +164,7 @@ describe('InfoService', () => {
     const req: Partial<Request> = {};
     expect(async () => {
       await infoService.getInfo(req as Request);
-    }).not.toThrowError();
+    }).not.toThrow();
     expect(logMock).toHaveBeenCalledWith(LogLevel.Error, expect.any(String), req, errorTest);
   });
 

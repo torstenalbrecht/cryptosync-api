@@ -42,7 +42,7 @@ export class NewSyncLogsService extends ApiService<void> {
       return null;
     }
 
-    let newSyncsCreated = -1;
+    let newSyncsCreated: number;
 
     // Query the newsynclogs collection for the total number of logs for the given ip address
     try {

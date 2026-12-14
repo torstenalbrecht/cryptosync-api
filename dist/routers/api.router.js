@@ -13,12 +13,15 @@ const exception_1 = require("../exception");
 // Base class for router implementations
 // Implements the routes that are served by the api
 class ApiRouter {
+    app;
+    service;
+    _router;
+    _routesVersioning = require('express-routes-versioning')();
     constructor(app, service) {
         this.app = app;
         this.service = service;
-        this._routesVersioning = require('express-routes-versioning')();
         // Configure routes
-        this._router = express_1.Router();
+        this._router = (0, express_1.Router)();
         this.initRoutes();
     }
     // Initialises the routes for this router implementation
@@ -34,7 +37,7 @@ class ApiRouter {
         throw new exception_1.UnsupportedVersionException();
     }
 }
+exports.ApiRouter = ApiRouter;
 __decorate([
     core_decorators_1.autobind
 ], ApiRouter.prototype, "createRoute", null);
-exports.ApiRouter = ApiRouter;

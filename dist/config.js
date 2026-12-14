@@ -18,21 +18,24 @@ const setCachedConfig = (value) => {
 exports.setCachedConfig = setCachedConfig;
 // Returns combined default and user-specified config settings
 const get = (force) => {
-    if (exports.getCachedConfig() && !force) {
-        return exports.getCachedConfig();
+    if ((0, exports.getCachedConfig)() && !force) {
+        return (0, exports.getCachedConfig)();
     }
     // Get full path to config folder
     const pathToConfig = path_1.default.join(__dirname, '../config');
     // Get default settings values
     const defaultSettings = getDefaultSettings(pathToConfig);
     // Get user settings values if present
-    const userSettings = exports.getUserSettings(pathToConfig);
+    const userSettings = (0, exports.getUserSettings)(pathToConfig);
     // Merge default and user settings
-    const settings = deepmerge_1.default(defaultSettings, userSettings);
+    const settings = (0, deepmerge_1.default)(defaultSettings, userSettings);
     // Get current version number
-    const version = exports.getPackageVersion();
-    exports.setCachedConfig(Object.assign(Object.assign({}, settings), { version }));
-    return exports.getCachedConfig();
+    const version = (0, exports.getPackageVersion)();
+    (0, exports.setCachedConfig)({
+        ...settings,
+        version,
+    });
+    return (0, exports.getCachedConfig)();
 };
 exports.get = get;
 // Returns default config settings

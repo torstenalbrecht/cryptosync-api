@@ -21,7 +21,7 @@ describe('Server', () => {
     });
     expect(() => {
       checkServiceAvailability();
-    }).not.toThrowError();
+    }).not.toThrow();
   });
 
   it('checkServiceAvailability: should throw a ServiceNotAvailableException when status set as offline in config settings', () => {

@@ -149,7 +149,7 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
       const updatedBookmarks = await BookmarksModel.findOneAndUpdate(
         { _id: id },
         { lastAccessed: new Date() },
-        { new: true }
+        { returnDocument: 'after' }
       ).exec();
 
       if (!updatedBookmarks) {
@@ -181,7 +181,7 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
       const updatedBookmarks = await BookmarksModel.findOneAndUpdate(
         { _id: id },
         { lastAccessed: new Date() },
-        { new: true }
+        { returnDocument: 'after' }
       ).exec();
 
       if (!updatedBookmarks) {
@@ -211,7 +211,7 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
       const updatedBookmarks = await BookmarksModel.findOneAndUpdate(
         { _id: id },
         { lastAccessed: new Date() },
-        { new: true }
+        { returnDocument: 'after' }
       ).exec();
 
       if (!updatedBookmarks) {
@@ -263,7 +263,7 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
           lastAccessed: now,
           lastUpdated: now,
         },
-        { new: true }
+        { returnDocument: 'after' }
       ).exec();
 
       // Return the last updated date if bookmarks data found and updated
@@ -314,7 +314,9 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
       }
 
       // Update the bookmarks data corresponding to the sync id in the db
-      const updatedBookmarks = await BookmarksModel.findOneAndUpdate({ _id: id }, updatePayload, { new: true }).exec();
+      const updatedBookmarks = await BookmarksModel.findOneAndUpdate({ _id: id }, updatePayload, {
+        returnDocument: 'after',
+      }).exec();
 
       // Return the last updated date if bookmarks data found and updated
       const response: IGetLastUpdatedResponse = {
@@ -332,7 +334,7 @@ export class BookmarksService extends ApiService<NewSyncLogsService> {
 
   // Returns the total number of existing bookmarks syncs
   async getBookmarksCount(): Promise<number> {
-    let bookmarksCount = -1;
+    let bookmarksCount: number;
 
     try {
       bookmarksCount = await BookmarksModel.estimatedDocumentCount().exec();

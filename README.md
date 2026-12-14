@@ -1,10 +1,22 @@
-# xBrowserSync
-## API service
+# xBrowserSync API (maintained fork)
 
-[![Build Status](https://travis-ci.org/xbrowsersync/api.svg)](https://travis-ci.org/xbrowsersync/api) [![Coverage Status](https://coveralls.io/repos/github/xbrowsersync/api/badge.svg?branch=master)](https://coveralls.io/github/xbrowsersync/api?branch=master) ![Dependencies](https://img.shields.io/depfu/xbrowsersync/api) [![Known Vulnerabilities](https://snyk.io/test/github/xbrowsersync/api/badge.svg?targetFile=package.json)](https://snyk.io/test/github/xbrowsersync/api?targetFile=package.json) [![GitHub license](https://img.shields.io/github/license/xbrowsersync/api.svg)](https://github.com/xbrowsersync/api/blob/master/LICENSE.md) [![Liberapay patrons](http://img.shields.io/liberapay/patrons/xbrowsersync.svg?logo=liberapay)](https://liberapay.com/xbrowsersync/donate)
+> Community fork of [xbrowsersync/api](https://github.com/xbrowsersync/api), which has not been updated since 2021.
+> This fork modernises the stack (Node.js 22, Express 5, Mongoose 9 / MongoDB 8, TypeScript 6, Jest 30, ESLint 10)
+> and ships a Docker Compose setup for self-hosting. Wire protocol and API versions are unchanged, so existing
+> xBrowserSync clients keep working. Licensed under GPL-3.0 like the original.
 
-[![GitHub stars](https://img.shields.io/github/stars/xbrowsersync/api.svg?style=social&label=Star)](https://github.com/xbrowsersync/api)
-[![GitHub forks](https://img.shields.io/github/forks/xbrowsersync/api.svg?style=social&label=Fork)](https://github.com/xbrowsersync/api/fork)
+## Quick start (Docker Compose)
+
+    cp .env.example .env        # set DB credentials
+    docker compose up -d --build
+    curl http://127.0.0.1:8080/info
+
+Adjust `config/settings.docker.json` (e.g. `status.message`, `maxSyncs`, `allowedOrigins`) and put a reverse proxy or
+Cloudflare Tunnel in front of port 8080.
+
+---
+
+## Original README
 
 xBrowserSync is a free tool for syncing browser data between different browsers and devices, built for privacy and anonymity. For full details, see [www.xbrowsersync.org](https://www.xbrowsersync.org/).
 

@@ -7,10 +7,12 @@ module.exports = {
   output: {
     filename: 'index.js',
     path: Path.resolve(__dirname, 'dist/docs'),
+    assetModuleFilename: 'assets/[hash][ext]',
+    clean: true,
   },
   devtool: 'source-map',
   devServer: {
-    contentBase: Path.join(__dirname, 'dist'),
+    static: Path.join(__dirname, 'dist'),
     compress: true,
     port: 8083,
   },
@@ -18,16 +20,11 @@ module.exports = {
     rules: [
       {
         test: /\.html$/,
-        use: [
-          {
-            loader: 'html-loader',
-            options: { minimize: true },
-          },
-        ],
+        use: [{ loader: 'html-loader', options: { minimize: true } }],
       },
       {
         test: /\.tsx?$/,
-        use: 'ts-loader',
+        use: { loader: 'ts-loader', options: { configFile: 'tsconfig.docs.json' } },
         exclude: /node_modules/,
       },
       {
@@ -36,7 +33,7 @@ module.exports = {
       },
       {
         test: /\.(svg|jpg|gif|woff|woff2|eot|ttf|otf)$/,
-        use: 'file-loader',
+        type: 'asset/resource',
       },
     ],
   },
@@ -52,5 +49,5 @@ module.exports = {
       filename: 'styles.css',
     }),
   ],
-  stats: 'errors-only',
+  stats: 'errors-warnings',
 };

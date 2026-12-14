@@ -9,7 +9,7 @@ describe('NewSyncLogsModel', () => {
     expect(newSyncLogsModel.id).not.toBeNull();
     expect(() => {
       convertUuidStringToBinary(newSyncLogsModel.id);
-    }).not.toThrowError();
+    }).not.toThrow();
   });
 
   it('newSyncLogsSchema: should set expiresAt value by default to the start of the following day', () => {

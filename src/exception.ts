@@ -1,10 +1,8 @@
-/* eslint-disable max-classes-per-file */
-
 // Base class for custom api exceptions
 export class ApiException extends Error {
-  message: string;
-  name: string;
-  status: number;
+  declare message: string;
+  declare name: string;
+  declare status: number;
 
   getResponseObject(): any {
     return {

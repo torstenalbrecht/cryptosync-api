@@ -4,23 +4,23 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BookmarksModel = void 0;
-const mongodb_1 = require("mongodb");
 const mongoose_1 = __importDefault(require("mongoose"));
 const uuid_1 = require("../uuid");
 // Create bookmarks schema to store bookmarks sync data
 // Store IDs as binary uuid v4 and disable default id properties
 // No concurrent updates so disable version keys
+const { Binary } = mongoose_1.default.mongo;
 const bookmarksSchema = new mongoose_1.default.Schema({
     _id: {
         type: mongoose_1.default.Schema.Types.Buffer,
         get: uuid_1.convertBytesToUuidString,
         set: (idValue) => {
-            if (idValue instanceof mongodb_1.Binary) {
+            if (idValue instanceof Binary) {
                 return idValue;
             }
-            return uuid_1.convertUuidStringToBinary(idValue);
+            return (0, uuid_1.convertUuidStringToBinary)(idValue);
         },
-        default: () => uuid_1.generateRandomUuid(),
+        default: () => (0, uuid_1.generateRandomUuid)(),
     },
     bookmarks: String,
     lastAccessed: {
