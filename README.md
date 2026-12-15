@@ -2,7 +2,7 @@
 
 # CryptoSync API
 
-**The sync service for [CryptoSync](https://gitlab.com/torstenalbrecht/apps/cryptosync-app): a small REST API that stores end-to-end encrypted bookmark data.**
+**The sync service for [CryptoSync](https://gitlab.com/powertothepeople/cryptosync-app): a small REST API that stores end-to-end encrypted bookmark data.**
 
 Clients encrypt everything before sending it, so the service only ever stores ciphertext. Run it for yourself, your family or your team.
 
@@ -10,8 +10,8 @@ CryptoSync API is a maintained fork of the [xBrowserSync API](https://github.com
 
 - **Stack:** Node.js 22, Express 5, Mongoose 9, MongoDB 8
 - **Website:** [cryptosync.torstenalbrecht.com](https://cryptosync.torstenalbrecht.com)
-- **App:** [cryptosync-app](https://gitlab.com/torstenalbrecht/apps/cryptosync-app)
-- **Issues:** [Issue tracker](https://gitlab.com/torstenalbrecht/apps/cryptosync-api/-/issues)
+- **App:** [cryptosync-app](https://gitlab.com/powertothepeople/cryptosync-app)
+- **Issues:** [Issue tracker](https://gitlab.com/powertothepeople/cryptosync-api/-/issues)
 
 ## Quick start (Docker Compose)
 
@@ -96,7 +96,7 @@ Requirements: Node.js 22.12 or later and MongoDB (the Compose setup and CI use M
 2. Install, build and configure:
 
    ```bash
-   git clone https://gitlab.com/torstenalbrecht/apps/cryptosync-api.git
+   git clone https://gitlab.com/powertothepeople/cryptosync-api.git
    cd cryptosync-api
    npm ci
    npm run build:api
