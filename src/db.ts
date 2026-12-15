@@ -14,8 +14,9 @@ export const connect = async (
   };
 
   // Configure db credentials
-  const username = Config.get().db.username || process.env.XBROWSERSYNC_DB_USER;
-  const password = Config.get().db.password || process.env.XBROWSERSYNC_DB_PWD;
+  // XBROWSERSYNC_* is still accepted so existing xBrowserSync deployments can switch over unchanged
+  const username = Config.get().db.username || process.env.CRYPTOSYNC_DB_USER || process.env.XBROWSERSYNC_DB_USER;
+  const password = Config.get().db.password || process.env.CRYPTOSYNC_DB_PWD || process.env.XBROWSERSYNC_DB_PWD;
   const creds = username && password ? `${encodeURIComponent(username)}:${encodeURIComponent(password)}@` : '';
 
   // Create mongo connection uri using host and db name defined in config settings

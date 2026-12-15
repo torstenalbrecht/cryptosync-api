@@ -31,4 +31,9 @@ const newSyncLogsSchema = new mongoose.Schema(
   }
 );
 
+// Logs expire at the start of the following day (TTL index) so IP addresses are only kept for the daily new
+// syncs limit; previously these indexes had to be created manually
+newSyncLogsSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+newSyncLogsSchema.index({ ipAddress: 1 });
+
 export const NewSyncLogsModel = mongoose.model<INewSyncLog>('NewSyncLog', newSyncLogsSchema, 'newsynclogs');

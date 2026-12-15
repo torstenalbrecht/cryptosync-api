@@ -33,7 +33,7 @@ class DocsPage {
     const serverMessageEl = document.querySelector('#servermessage');
     const locationEl = document.querySelector('#location');
 
-    // Display current status and version for this xBrowserSync service
+    // Display current status and version for this CryptoSync service
     try {
       const response = await fetch(`${window.location.pathname}info`);
       if (!response.ok) {

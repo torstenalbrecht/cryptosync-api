@@ -1,16 +1,16 @@
 {
-  "name": "xbrowsersync-api",
-  "description": "The REST API service component of the xBrowserSync application.",
+  "name": "cryptosync-api",
+  "description": "CryptoSync sync service: REST API that stores end-to-end encrypted bookmark data (fork of the xBrowserSync API).",
   "version": "1.2.0",
-  "author": "xBrowserSync",
+  "author": "Torsten Albrecht",
   "license": "GPL-3.0-only",
   "main": "dist/api.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xbrowsersync/api.git"
+    "url": "https://gitlab.com/torstenalbrecht/apps/cryptosync-api.git"
   },
   "bugs": {
-    "url": "https://github.com/xbrowsersync/api/issues"
+    "url": "https://gitlab.com/torstenalbrecht/apps/cryptosync-api/-/issues"
   },
   "scripts": {
     "test": "npm run test:unit && npm run test:e2e",
@@ -88,5 +88,9 @@
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.2.1"
-  }
+  },
+  "homepage": "https://gitlab.com/torstenalbrecht/apps/cryptosync-api",
+  "contributors": [
+    "xBrowserSync contributors (original project, https://github.com/xbrowsersync/api)"
+  ]
 }

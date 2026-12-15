@@ -1,5 +1,5 @@
 # Self-hosting: API + MongoDB. Configure via config/settings.docker.json,
-# DB credentials via .env (XBROWSERSYNC_DB_USER / XBROWSERSYNC_DB_PWD).
+# DB credentials via .env (CRYPTOSYNC_DB_USER / CRYPTOSYNC_DB_PWD).
 services:
   api:
     build: .
@@ -8,8 +8,8 @@ services:
       mongo:
         condition: service_healthy
     environment:
-      XBROWSERSYNC_DB_USER: ${XBROWSERSYNC_DB_USER:?set in .env}
-      XBROWSERSYNC_DB_PWD: ${XBROWSERSYNC_DB_PWD:?set in .env}
+      CRYPTOSYNC_DB_USER: ${CRYPTOSYNC_DB_USER:?set in .env}
+      CRYPTOSYNC_DB_PWD: ${CRYPTOSYNC_DB_PWD:?set in .env}
     volumes:
       - ./config/settings.docker.json:/app/config/settings.json:ro
     ports:
@@ -19,9 +19,9 @@ services:
     image: mongo:8
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${XBROWSERSYNC_DB_USER:?set in .env}
-      MONGO_INITDB_ROOT_PASSWORD: ${XBROWSERSYNC_DB_PWD:?set in .env}
-      MONGO_INITDB_DATABASE: xbrowsersync
+      MONGO_INITDB_ROOT_USERNAME: ${CRYPTOSYNC_DB_USER:?set in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${CRYPTOSYNC_DB_PWD:?set in .env}
+      MONGO_INITDB_DATABASE: cryptosync
     volumes:
       - mongo-data:/data/db
     healthcheck:

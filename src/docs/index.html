@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" href="./images/icon-128.png" sizes="128x128">
-  <title>xBrowserSync API</title>
+  <title>CryptoSync API</title>
 </head>
 
 <body id="home" class="index">
@@ -44,7 +44,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-4 offset-md-2">
-          <h1>xBrowserSync</h1>
+          <h1>CryptoSync</h1>
         </div>
         <div class="title col-md-6">
           <h2>API service info</h2>
@@ -76,12 +76,12 @@
       </div>
       <div class="row">
         <div class="col-lg-8 offset-lg-2">
-          <p>This xBrowserSync service provides a REST API that xBrowserSync clients can sync to. The available API
-            methods
-            are listed below.</p>
-          <p>For more information visit the
-            <a href="https://www.xbrowsersync.org/">xBrowserSync website</a> or check out the
-            <a href="https://github.com/xbrowsersync/api">API GitHub repo</a>.
+          <p>This CryptoSync service provides a REST API that CryptoSync clients (and other clients compatible with
+            the xBrowserSync API) can sync to. All bookmark data is encrypted on the client before it is sent here. The
+            available API methods are listed below.</p>
+          <p>For more information see the
+            <a href="https://gitlab.com/torstenalbrecht/apps/cryptosync-api">CryptoSync API repository</a> and the
+            <a href="https://gitlab.com/torstenalbrecht/apps/cryptosync-app">CryptoSync app repository</a>.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@
 }</code></pre>
           <ul>
             <li>
-              <strong>version:</strong> Version number of the xBrowserSync client used to create the sync.
+              <strong>version:</strong> Version number of the CryptoSync client used to create the sync.
             </li>
           </ul>
           <p>Response example:</p>
@@ -124,7 +124,7 @@
               <strong>lastUpdated:</strong> Last updated timestamp for created bookmarks.
             </li>
             <li>
-              <strong>version:</strong>Version number of the xBrowserSync client used to create the sync.
+              <strong>version:</strong>Version number of the CryptoSync client used to create the sync.
             </li>
           </ul>
         </div>
@@ -158,7 +158,7 @@
               <strong>lastUpdated:</strong> Last updated timestamp for retrieved bookmarks.
             </li>
             <li>
-              <strong>version:</strong> Version number of the xBrowserSync client used to create the sync.
+              <strong>version:</strong> Version number of the CryptoSync client used to create the sync.
             </li>
           </ul>
         </div>
@@ -236,7 +236,7 @@
             <code>/bookmarks/{id}/version</code>
           </div>
         </div>
-        <p>Retrieves the bookmark sync version number of the xBrowserSync client used to create the bookmarks sync
+        <p>Retrieves the bookmark sync version number of the CryptoSync client used to create the bookmarks sync
           corresponding
           to the provided sync ID.</p>
         <div class="example">
@@ -252,7 +252,7 @@
 }</code></pre>
           <ul>
             <li>
-              <strong>version:</strong> Version number of the xBrowserSync client used to create the sync.
+              <strong>version:</strong> Version number of the CryptoSync client used to create the sync.
             </li>
           </ul>
         </div>
@@ -272,7 +272,7 @@
             <code>/info</code>
           </div>
         </div>
-        <p>Retrieves information describing the xBrowserSync service.</p>
+        <p>Retrieves information describing the CryptoSync service.</p>
         <div class="example">
           <p>Response example:</p>
           <pre><code>{

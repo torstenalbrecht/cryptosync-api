@@ -21,4 +21,10 @@ describe('NewSyncLogsModel', () => {
     const newSyncLogsModel = new NewSyncLogsModel();
     expect(newSyncLogsModel.syncCreated.getTime()).toBeCloseTo(moment().toDate().getTime(), -2);
   });
+
+  it('newSyncLogsSchema: should define a TTL index on expiresAt and an index on ipAddress', () => {
+    const indexes = NewSyncLogsModel.schema.indexes();
+    expect(indexes).toContainEqual([{ expiresAt: 1 }, expect.objectContaining({ expireAfterSeconds: 0 })]);
+    expect(indexes).toContainEqual([{ ipAddress: 1 }, expect.anything()]);
+  });
 });

@@ -5,7 +5,7 @@
     "authSource": "admin",
     "connTimeout": 30000,
     "host": "127.0.0.1",
-    "name": "xbrowsersync",
+    "name": "cryptosync",
     "password": "",
     "port": 27017,
     "ssl": false,
@@ -17,7 +17,7 @@
     "file": {
       "enabled": true,
       "level": "info",
-      "path": "/var/log/xBrowserSync/api.log",
+      "path": "/var/log/cryptosync/api.log",
       "rotatedFilesToKeep": 5,
       "rotationPeriod": "1d"
     },
@@ -45,7 +45,7 @@
     "online": true
   },
   "tests": {
-    "db": "xbrowsersynctest",
+    "db": "cryptosynctest",
     "port": 8081
   },
   "throttle": {

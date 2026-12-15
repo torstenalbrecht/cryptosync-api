@@ -59,7 +59,7 @@ export const createApplication = async (): Promise<express.Express> => {
 export const createLogger = (logStreams: bunyan.Stream[]): void => {
   try {
     logger = bunyan.createLogger({
-      name: 'xBrowserSync_api',
+      name: 'CryptoSync_api',
       serializers: bunyan.stdSerializers,
       streams: logStreams,
     });

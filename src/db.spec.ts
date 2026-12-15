@@ -103,8 +103,8 @@ describe('DB', () => {
       connectionUri = args[0];
       return Promise.resolve(require('mongoose'));
     });
-    process.env.XBROWSERSYNC_DB_USER = usernameTest;
-    process.env.XBROWSERSYNC_DB_PWD = passwordTest;
+    process.env.CRYPTOSYNC_DB_USER = usernameTest;
+    process.env.CRYPTOSYNC_DB_PWD = passwordTest;
     connect();
     expect(connectionUri).toMatch(new RegExp(`://${usernameTest}:`));
   });
@@ -154,10 +154,29 @@ describe('DB', () => {
       connectionUri = args[0];
       return Promise.resolve(require('mongoose'));
     });
+    process.env.CRYPTOSYNC_DB_USER = usernameTest;
+    process.env.CRYPTOSYNC_DB_PWD = passwordTest;
+    connect();
+    expect(connectionUri).toMatch(new RegExp(`://.*:${passwordTest}@`));
+  });
+
+  it('connect: should fall back to legacy XBROWSERSYNC_* environment variables', async () => {
+    jest.spyOn(Config, 'get').mockReturnValue({ db: {} } as Config.IConfigSettings);
+    let connectionUri: string;
+    jest.spyOn(mongoose, 'connect').mockImplementation((...args) => {
+      connectionUri = args[0];
+      return Promise.resolve(require('mongoose'));
+    });
+    const { CRYPTOSYNC_DB_USER, CRYPTOSYNC_DB_PWD } = process.env;
+    delete process.env.CRYPTOSYNC_DB_USER;
+    delete process.env.CRYPTOSYNC_DB_PWD;
     process.env.XBROWSERSYNC_DB_USER = usernameTest;
     process.env.XBROWSERSYNC_DB_PWD = passwordTest;
     connect();
-    expect(connectionUri).toMatch(new RegExp(`://.*:${passwordTest}@`));
+    expect(connectionUri).toMatch(new RegExp(`://${usernameTest}:${passwordTest}@`));
+    delete process.env.XBROWSERSYNC_DB_USER;
+    delete process.env.XBROWSERSYNC_DB_PWD;
+    Object.assign(process.env, { CRYPTOSYNC_DB_PWD, CRYPTOSYNC_DB_USER });
   });
 
   it('connect: should include authSource from config settings in standard connection uri', async () => {
