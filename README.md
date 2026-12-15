@@ -9,6 +9,7 @@ Clients encrypt everything before sending it, so the service only ever stores ci
 CryptoSync API is a maintained fork of the [xBrowserSync API](https://github.com/xbrowsersync/api). It keeps the same API (v1.x), so existing xBrowserSync clients work with it as well. See [Changes from xBrowserSync](#changes-from-xbrowsersync).
 
 - **Stack:** Node.js 22, Express 5, Mongoose 9, MongoDB 8
+- **Website:** [cryptosync.torstenalbrecht.com](https://cryptosync.torstenalbrecht.com)
 - **App:** [cryptosync-app](https://gitlab.com/torstenalbrecht/apps/cryptosync-app)
 - **Issues:** [Issue tracker](https://gitlab.com/torstenalbrecht/apps/cryptosync-api/-/issues)
 

@@ -89,7 +89,7 @@
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.2.1"
   },
-  "homepage": "https://gitlab.com/torstenalbrecht/apps/cryptosync-api",
+  "homepage": "https://cryptosync.torstenalbrecht.com",
   "contributors": [
     "xBrowserSync contributors (original project, https://github.com/xbrowsersync/api)"
   ]
