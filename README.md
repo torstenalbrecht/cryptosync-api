@@ -9,7 +9,7 @@ Clients encrypt everything before sending it, so the service only ever stores ci
 CryptoSync API is a maintained fork of the [xBrowserSync API](https://github.com/xbrowsersync/api). It keeps the same API (v1.x), so existing xBrowserSync clients work with it as well. See [Changes from xBrowserSync](#changes-from-xbrowsersync).
 
 - **Stack:** Node.js 22, Express 5, Mongoose 9, MongoDB 8
-- **Website:** [cryptosync.torstenalbrecht.com](https://cryptosync.torstenalbrecht.com)
+- **Website:** [cryptosync.org](https://cryptosync.org)
 - **App:** [cryptosync-app](https://gitlab.com/powertothepeople/cryptosync-app)
 - **Issues:** [Issue tracker](https://gitlab.com/powertothepeople/cryptosync-api/-/issues)
 
@@ -21,7 +21,7 @@ docker compose up -d --build
 curl http://127.0.0.1:8080/info
 ```
 
-The API listens on `127.0.0.1:8080`. Put a reverse proxy or a Cloudflare Tunnel with HTTPS in front of it and enter that URL in CryptoSync. Opening the URL in a browser shows the service status and the API documentation.
+The API listens on `127.0.0.1:8080`. Put a reverse proxy or a Cloudflare Tunnel with HTTPS in front of it (e.g. tunnel hostname `api.cryptosync.org` → `http://localhost:8080`) and enter that URL in CryptoSync. Opening the URL in a browser shows the service status and the API documentation.
 
 Settings for the container live in `config/settings.docker.json` (mounted as `config/settings.json`), for example:
 
