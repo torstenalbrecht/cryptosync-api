@@ -139,4 +139,24 @@ describe('NewSyncLogsService', () => {
     const ipAddress = newSyncLogsService.getClientIpAddress(req as Request);
     expect(ipAddress).toBeNull();
   });
+  it('getClientIpAddress: should return req.ip when no client ip header is configured', () => {
+    jest.spyOn(Config, 'get').mockReturnValue({ server: {} } as any);
+    const service = new NewSyncLogsService(null, logMock);
+    const req = { headers: { 'cf-connecting-ip': '1.1.1.1' }, ip: ipAddressTest } as any;
+    expect(service.getClientIpAddress(req)).toBe(ipAddressTest);
+  });
+
+  it('getClientIpAddress: should prefer the configured client ip header', () => {
+    jest.spyOn(Config, 'get').mockReturnValue({ server: { clientIpHeader: 'CF-Connecting-IP' } } as any);
+    const service = new NewSyncLogsService(null, logMock);
+    const req = { headers: { 'cf-connecting-ip': ' 2001:db8::1 ' }, ip: '127.0.0.1' } as any;
+    expect(service.getClientIpAddress(req)).toBe('2001:db8::1');
+  });
+
+  it('getClientIpAddress: should fall back to req.ip when the configured header is missing', () => {
+    jest.spyOn(Config, 'get').mockReturnValue({ server: { clientIpHeader: 'cf-connecting-ip' } } as any);
+    const service = new NewSyncLogsService(null, logMock);
+    expect(service.getClientIpAddress({ headers: {}, ip: ipAddressTest } as any)).toBe(ipAddressTest);
+    expect(service.getClientIpAddress({ headers: {} } as any)).toBeNull();
+  });
 });

@@ -30,6 +30,7 @@
   "maxSyncSize": 512000,
   "server": {
     "behindProxy": false,
+    "clientIpHeader": "",
     "host": "127.0.0.1",
     "https": {
       "certPath": "",

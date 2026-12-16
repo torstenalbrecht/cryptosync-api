@@ -61,6 +61,7 @@ Restart the container after changes: `docker compose restart api`.
 | `maxSyncs` | Maximum number of syncs stored. Existing syncs keep working when the limit is reached. `0` = unlimited. | `5242` |
 | `maxSyncSize` | Maximum size of one sync in bytes (compressed and encrypted). | `512000` |
 | `server.behindProxy` | Take the client IP from `X-Forwarded-For`. Only enable behind a proxy, otherwise IPs can be spoofed. | `false` |
+| `server.clientIpHeader` | Header with the real client IP set by your proxy, e.g. `cf-connecting-ip` behind Cloudflare (Tunnel). Takes precedence over `behindProxy`. Only set it if every request passes that proxy. | `""` |
 | `server.host` / `server.port` | Address and port the server listens on. | `127.0.0.1` / `8080` |
 | `server.https.enabled` / `certPath` / `keyPath` | Serve HTTPS directly instead of via a proxy. | `false` |
 | `server.relativePath` | Path the service is served under; starts and ends with `/`. | `/` |

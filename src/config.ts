@@ -34,6 +34,7 @@ export interface IConfigSettings {
   maxSyncSize?: number;
   server?: {
     behindProxy?: boolean;
+    clientIpHeader?: string;
     host?: string;
     https?: {
       certPath?: string;
