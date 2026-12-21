@@ -7,10 +7,10 @@
   "main": "dist/api.js",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/powertothepeople/cryptosync-api.git"
+    "url": "https://gitlab.com/privacy-and-activism/cryptosync-api.git"
   },
   "bugs": {
-    "url": "https://gitlab.com/powertothepeople/cryptosync-api/-/issues"
+    "url": "https://gitlab.com/privacy-and-activism/cryptosync-api/-/issues"
   },
   "scripts": {
     "test": "npm run test:unit && npm run test:e2e",
