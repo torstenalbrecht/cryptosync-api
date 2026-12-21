@@ -35,8 +35,11 @@ export const connect = async (
     if ((log ?? undefined) !== undefined) {
       log(LogLevel.Error, 'Unable to connect to database', null, err);
     }
-    // Always report the reason, even when logging is disabled (e.g. in tests)
-    console.error(`Unable to connect to database: ${err?.message ?? err}`);
+    // Always report the reason, even when logging is disabled. Written directly to stderr:
+    // test runners buffer console output and drop it when the process exits.
+    process.stderr.write(
+      `Unable to connect to database ${Config.get().db.host}:${Config.get().db.port}: ${err?.stack ?? err}\n`
+    );
     process.exit(1);
   }
 };
