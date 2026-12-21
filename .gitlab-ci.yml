@@ -24,9 +24,10 @@ unit:
 e2e:
   stage: test
   services:
+    # reachable as host "mongo" (derived from the image name)
     - name: mongo:8
-      alias: mongo
   script:
+    - node scripts/wait-for-mongo.mjs mongodb://mongo:27017
     - 'echo ''{"db":{"host":"mongo"},"log":{"file":{"enabled":false},"stdout":{"enabled":false}}}'' > config/settings.json'
     - npm run test:e2e
 

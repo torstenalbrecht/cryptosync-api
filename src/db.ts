@@ -35,6 +35,8 @@ export const connect = async (
     if ((log ?? undefined) !== undefined) {
       log(LogLevel.Error, 'Unable to connect to database', null, err);
     }
+    // Always report the reason, even when logging is disabled (e.g. in tests)
+    console.error(`Unable to connect to database: ${err?.message ?? err}`);
     process.exit(1);
   }
 };
