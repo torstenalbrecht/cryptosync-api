@@ -1,5 +1,6 @@
 import { Request } from 'express';
 import mongoose from 'mongoose';
+import * as os from 'os';
 import { LogLevel } from './common/enums';
 import * as Config from './config';
 
@@ -11,6 +12,9 @@ export const connect = async (
   const options: mongoose.ConnectOptions = {
     connectTimeoutMS: Config.get().db.connTimeout,
     tls: Config.get().db.useSRV || Config.get().db.ssl,
+    // The MongoDB driver loads 'os' via dynamic import() by default, which fails in Jest's VM
+    // (no --experimental-vm-modules) and leaves the handshake without driver metadata
+    runtimeAdapters: { os },
   };
 
   // Configure db credentials
