@@ -60,8 +60,8 @@ Restart the container after changes: `docker compose restart api`.
 | `log.stdout.enabled` / `log.stdout.level` | Log to stdout. | `true` / `info` |
 | `maxSyncs` | Maximum number of syncs stored. Existing syncs keep working when the limit is reached. `0` = unlimited. | `5242` |
 | `maxSyncSize` | Maximum size of one sync in bytes (compressed and encrypted). | `512000` |
-| `server.behindProxy` | Take the client IP from `X-Forwarded-For`. Only enable behind a proxy, otherwise IPs can be spoofed. | `false` |
-| `server.clientIpHeader` | Header with the real client IP set by your proxy, e.g. `cf-connecting-ip` behind Cloudflare (Tunnel). Takes precedence over `behindProxy`. Only set it if every request passes that proxy. | `""` |
+| `server.behindProxy` | Take the client IP from `X-Forwarded-For`. Clients can put forged addresses into that header and so get around the limits per IP, even behind a proxy. If your proxy can set a header of its own, use `server.clientIpHeader` as well. | `false` |
+| `server.clientIpHeader` | Header with the real client IP set by your proxy, e.g. `cf-connecting-ip` behind Cloudflare (Tunnel). Used for `throttle` and `dailyNewSyncsLimit`; takes precedence over `behindProxy`. Only set it if every request passes that proxy. | `""` |
 | `server.host` / `server.port` | Address and port the server listens on. | `127.0.0.1` / `8080` |
 | `server.https.enabled` / `certPath` / `keyPath` | Serve HTTPS directly instead of via a proxy. | `false` |
 | `server.relativePath` | Path the service is served under; starts and ends with `/`. | `/` |
@@ -117,6 +117,8 @@ npm run lint
 npm run test:unit
 npm run test:e2e       # needs MongoDB with the test database (see tests.db)
 ```
+
+`.npmrc` keeps npm 11.10 or later from installing package versions younger than seven days. For an urgent security fix, use `npm install --min-release-age=0 <package>`. Older npm versions ignore the setting.
 
 GitLab CI runs lint, unit and end-to-end tests (against a `mongo:8` service) and builds a container image into the project's registry on the default branch.
 

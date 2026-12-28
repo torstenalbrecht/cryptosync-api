@@ -99,6 +99,7 @@ export const get = (force?: boolean): IConfigSettings => {
 
 // Returns default config settings
 const getDefaultSettings = (pathToConfig: string): IConfigSettings => {
+  // nosemgrep: path-join-resolve-traversal -- fixed folder and file name, no request data
   const pathToSettings = path.join(pathToConfig, 'settings.default.json');
   return require(pathToSettings);
 };
@@ -111,6 +112,7 @@ export const getPackageVersion = (): string => {
 
 // Returns user-specified config settings
 export const getUserSettings = (pathToConfig: string): IConfigSettings => {
+  // nosemgrep: path-join-resolve-traversal -- fixed folder and file name, no request data
   const pathToUserSettings = path.join(pathToConfig, 'settings.json');
   let userSettings: IConfigSettings = {};
   if (fs.existsSync(pathToUserSettings)) {

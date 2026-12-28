@@ -1,13 +1,14 @@
 import bunyan from 'bunyan';
 import cors from 'cors';
 import express from 'express';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import fs from 'fs';
 import helmet from 'helmet';
 import http from 'http';
 import https from 'https';
 import noCache from 'nocache';
 import { LogLevel } from './common/enums';
+import { getClientIpAddress } from './common/utils';
 import * as Config from './config';
 import * as DB from './db';
 import {
@@ -200,6 +201,10 @@ export const initApplication = (app: express.Express): void => {
         handler: (req, res, next) => {
           next(new RequestThrottledException());
         },
+        // X-Forwarded-For can be forged by the client, so count by the trusted client IP header if there is one
+        ...(Config.get().server.clientIpHeader && {
+          keyGenerator: (req: express.Request) => ipKeyGenerator(getClientIpAddress(req) || ''),
+        }),
         legacyHeaders: false,
         limit: Config.get().throttle.maxRequests,
         standardHeaders: 'draft-8',
